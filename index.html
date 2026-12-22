@@ -27,9 +27,9 @@ a{color:#1d2bb0}
 <style>
 #desk{position:absolute;inset:0 0 44px;overflow:hidden;background:linear-gradient(#1d2a8c,#6a3fb0 28%,#e8609a 52%,#ffb066 68%,#8fae55 68.5%,#2f5e3c)}
 #deco{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
-#icons{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding:62px 6px;max-width:420px}
-.icon{font-size:14px;background:none;border:0;color:#fff;text-shadow:1px 2px 0 #14103f;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;line-height:1.15}
-.icon:active{border:0}.icon b{font-size:38px;font-weight:400;filter:drop-shadow(3px 3px 0 #14103f88)}
+#icons{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(82px,10vw,140px),1fr));gap:clamp(12px,2.5vh,28px) 4px;padding:clamp(62px,11vh,100px) 6px 0}
+.icon{font-size:clamp(14px,1.8vw,20px);background:none;border:0;color:#fff;text-shadow:1px 2px 0 #14103f;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;line-height:1.15}
+.icon:active{border:0}.icon b{font-size:clamp(38px,6.5vw,64px);font-weight:400;filter:drop-shadow(3px 3px 0 #14103f88)}
 .icon:hover b{animation:wig .4s infinite}
 @keyframes wig{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .stk{position:absolute;z-index:1;filter:drop-shadow(4px 5px 0 #14103f66);animation:bob 4s ease-in-out infinite;border:0}
@@ -44,8 +44,8 @@ a{color:#1d2bb0}
 <svg id="deco" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice"></svg>
 <h2 id="bday">happy birthday, maira ✦</h2>
 <div id="icons"></div>
-<div class="stk" data-six style="right:2%;bottom:3%;width:min(38vw,210px)"><img src="img/s67.png" alt="6 7 sticker" style="width:100%;display:block;pointer-events:none"><b class="n" style="left:66%;top:52%">6</b><b class="n two" style="left:82%;top:35%">7</b></div>
-<img class="stk" src="img/stongue.png" alt="tongue out sticker" data-say="rude. iconic, but rude." style="left:2%;bottom:2%;width:min(34vw,190px);animation-delay:1s">
+<div class="stk" data-six style="right:2%;bottom:3%;width:min(38vw,34vh,340px)"><img src="img/s67.png" alt="6 7 sticker" style="width:100%;display:block;pointer-events:none"><b class="n" style="left:66%;top:52%">6</b><b class="n two" style="left:82%;top:35%">7</b></div>
+<img class="stk" src="img/stongue.png" alt="tongue out sticker" data-say="rude. iconic, but rude." style="left:2%;bottom:2%;width:min(34vw,31vh,310px);animation-delay:1s">
 </main>
 <div id="bar2"><button id="start"><b>❀ Start</b></button><button id="pp" aria-label="play or pause">▶</button><button id="nx" aria-label="next song">⏭</button><span id="now">♫</span><button id="clock">6:07</button></div>
 <div id="menu"></div>
@@ -79,7 +79,9 @@ dialog .bd{text-align:center}dialog::backdrop{background:#0d114799}
 .six b,.n{display:inline-block;font-size:40px;color:#fff;-webkit-text-stroke:2px #14103f;paint-order:stroke;text-shadow:3px 3px #e8338f;animation:see .5s ease-in-out infinite alternate}
 .six b:last-child,.n.two{animation-delay:-.5s}.n{position:absolute;pointer-events:none}
 @keyframes see{from{transform:translateY(-9px)}to{transform:translateY(9px)}}@keyframes drop{to{transform:translateY(200vh)}}
-body.shake #desk{animation:sh .25s 8}@keyframes sh{25%{transform:translateY(-14px) rotate(1deg)}75%{transform:translateY(14px) rotate(-1deg)}}
+body.shake #desk{animation:tilt .7s ease-in-out 3}@keyframes tilt{25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+body.shake .icon,body.shake .stk{animation:hand .35s ease-in-out 6 alternate}body.shake .icon:nth-child(even),body.shake .stk:last-of-type{animation-delay:-.35s}
+@keyframes hand{from{translate:0 -18px}to{translate:0 18px}}
 </style>
 <div id="wins">
 
@@ -87,7 +89,7 @@ body.shake #desk{animation:sh .25s 8}@keyframes sh{25%{transform:translateY(-14p
 <div class="pols">
 <button class="pol wide" style="--r:-1deg"><img src="img/chuza.jpg" alt="three cousins walking down a lit market street">mera 3 chuza 🐥🐥🐥<br><small>on duty: the only responsible adult</small></button>
 <button class="pol" style="--r:-4deg"><img src="img/maggi.jpg" alt="Maggi and UNO cards">maggi × UNO no mercy</button>
-<button class="pol" style="--r:3deg"><img src="img/selfie.jpg" alt="goofy selfie">peak behaviour</button>
+<button class="pol" style="--r:3deg"><img src="img/selfie.jpg" alt="goofy selfie">diva</button>
 <button class="pol" style="--r:2deg"><img src="img/cards.jpg" alt="cards by candlelight">magic tricks and horror stories</button>
 <button class="pol" style="--r:-3deg"><img src="img/pizza.jpg" alt="pizza and a tablet">movies and pizzas</button>
 <button class="pol wide" style="--r:1deg"><img src="img/girls.jpg" alt="girls sitting with pizza">the pizza committee is in session</button>
@@ -117,20 +119,21 @@ body.shake #desk{animation:sh .25s 8}@keyframes sh{25%{transform:translateY(-14p
 <section class="win" id="note" data-t="read_me.txt - Notepad" data-i="📝">
 <p>Happy birthday, Mario.</p><p>You don't need a website. Nobody needs this website. I made it anyway, because why not.</p><br><p>Keep drawing, keep arguing, keep being cool. Jhajha needs a sequel.</p><br><p>Stay gay, stay blessed.<br>Love, aapi.</p></section>
 
-<section class="win" id="bin" data-t="Recycle Bin" data-i="🗑️">
-<p>1 item: <b>boring_birthday_card.doc</b></p><div class="row"><button data-say="Good riddance. 0 bytes of boredom remain.">Delete forever</button><button data-say="Error: Mario cannot be deleted. She is a system file.">Delete Mario</button></div></section>
+
 </div>
 <dialog id="dlg"><div class="tt"><span id="dt">Warning !</span><button onclick="dlg.close()">✕</button></div><div class="bd" id="db"></div></dialog>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],dlg=$('#dlg'),db=$('#db');
 function say(h,t='Warning !',b='ok'){$('#dt').textContent=t;db.innerHTML=h+(b?'<div class="row"><button onclick="dlg.close()">'+b+'</button></div>':'');if(!dlg.open)dlg.showModal()}
-/* wallpaper: hanging wisteria, flowers, sparkles */
-let s='',r=n=>Math.random()*n;const P=(x,y,z,c)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${c}"/>`;
-for(let v=0;v<11;v++){let x=v<6?v*20:400-(v-6)*22,n=5+r(14),c=['#ffa9c9','#c9a2ff','#ffc48a'][v%3];for(let i=0;i<n;i++)for(let k=0;k<3;k++)s+=P(x+r(14)-7,i*11+r(8),2+r(3)*(1-i/n),c)}
-for(let i=0;i<110;i++){let x=r(400),y=520+r(180),c=['#ffd23f','#ff6b5e','#fff3e0','#e8338f','#7fb4ff'][i%5];s+=`<path d="M${x} ${y}v14" stroke="#1f4a2c" stroke-width="2"/>`+P(x-3,y,3,c)+P(x+3,y,3,c)+P(x,y-3,3,c)+P(x,y+3,3,c)+P(x,y,2,'#7a3b10')}
-for(let i=0;i<26;i++)s+=`<text x="${r(400)}" y="${40+r(380)}" fill="#fff3e0" opacity=".7" font-size="${8+r(14)}">${'✦☾✧♥'[i%4]}</text>`;
-$('#deco').innerHTML=s;
+/* wallpaper */
+const r=n=>Math.random()*n,P=(x,y,z,c)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${c}"/>`;
+function paper(){const W=innerWidth,H=innerHeight-44,g=H*.685;let s='';
+for(let v=0;v<12;v++){let x=v<6?v*20:W-(v-6)*22,n=5+r(14),c=['#ffa9c9','#c9a2ff','#ffc48a'][v%3];for(let i=0;i<n;i++)for(let k=0;k<3;k++)s+=P(x+r(14)-7,i*11+r(8),2+r(3)*(1-i/n),c)}
+for(let i=0;i<Math.min(420,W/3.5);i++){let x=r(W),y=g+15+r(H-g-20),c=['#ffd23f','#ff6b5e','#fff3e0','#e8338f','#7fb4ff'][i%5];s+=`<path d="M${x} ${y}v14" stroke="#1f4a2c" stroke-width="2"/>`+P(x-3,y,3,c)+P(x+3,y,3,c)+P(x,y-3,3,c)+P(x,y+3,3,c)+P(x,y,2,'#7a3b10')}
+for(let i=0;i<Math.min(80,W/15);i++)s+=`<text x="${r(W)}" y="${40+r(g-80)}" fill="#fff3e0" opacity=".7" font-size="${8+r(14)}">${'✦☾✧♥'[i%4]}</text>`;
+const d=$('#deco');d.setAttribute('viewBox',`0 0 ${W} ${H}`);d.innerHTML=s}
+paper();let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==pw){pw=innerWidth;paper()}});
 /* windows */
 let z=10;
 $$('.win').forEach(w=>{const body=document.createElement('div');body.className='bd';body.append(...w.childNodes);
@@ -141,7 +144,7 @@ t.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const b=w.getBoundingC
 t.onpointermove=m=>{w.style.left=Math.max(-b.width+70,Math.min(innerWidth-70,m.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-90,m.clientY-dy))+'px'};t.onpointerup=()=>t.onpointermove=null};});
 function open_(id){const w=document.getElementById(id);w.classList.add('open');w.style.zIndex=++z;const n=$$('.win.open').length;
 w.style.left=Math.max(8,(innerWidth-w.offsetWidth)/2+(n%4-1)*10)+'px';w.style.top=Math.max(6,(innerHeight-44-w.offsetHeight)/2+(n%4-1)*12)+'px'}
-const apps=[['july','📁','July Jhajha'],['baby','🍼','Baby Mario'],['paint','🎨','Her Art'],['media','📼','Videos'],['cd','💿','CD Player'],['dept','🏛️','Dept. of Mario'],['mun','🗂️','Classified'],['note','📝','read_me'],['bin','🗑️','Recycle Bin'],['nope','🔴','DO NOT PRESS']];
+const apps=[['july','📁','July Jhajha'],['baby','🍼','Baby Mario'],['paint','🎨','Her Art'],['media','📼','Videos'],['cd','💿','CD Player'],['dept','🏛️','Dept. of Mario'],['mun','🗂️','Classified'],['note','📝','read_me'],['nope','🔴','DO NOT PRESS']];
 apps.forEach(([id,i,n])=>{const b=document.createElement('button');b.className='icon';b.innerHTML=`<b>${i}</b>${n}`;b.onclick=()=>id==='nope'?six():open_(id);$('#icons').append(b);
 const m=document.createElement('button');m.textContent=i+' '+n;m.onclick=b.onclick;$('#menu').append(m)});
 const off=document.createElement('button');off.textContent='⏻ Shut Down...';off.onclick=()=>say('<p>You cannot shut down a birthday.</p>','Uh Oh! :(','damn');$('#menu').append(off);
