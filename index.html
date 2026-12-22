@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MARIO.EXE</title>
+<meta name="claude:search" content="A birthday website styled as an old Windows desktop, with draggable windows, a boot screen, a photo scrapbook, an art gallery, a media player and hidden surprises.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Caveat:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.4 'Pixelify Sans',monospace;color:#1b1446;height:100vh;height:100dvh;overflow:hidden;background:#0d1147;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='28'%3E%3Cpath d='M2 2v20l5-4 3 8 5-2-3-7h7z' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 2 2,auto}
+button,a,.icon,.pol,.art,.stk{cursor:pointer}
+button{font:inherit;color:inherit;background:#e3c3b0;border:2px solid;border-color:#fff6ea #5a3d4d #5a3d4d #fff6ea;padding:6px 12px}
+button:active{border-color:#5a3d4d #fff6ea #fff6ea #5a3d4d}
+a{color:#1d2bb0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#boot{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff3e0;background:#0d1147 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath fill='%237d8fd0' opacity='.35' d='M60 0h60v60H60zM0 60h60v60H0z'/%3E%3Cpath fill='%23ff8a4c' d='M30 8l6 16 16 6-16 6-6 16-6-16-16-6 16-6zM90 68l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Cpath fill='%23141a66' d='M100 14a18 18 0 100 32 15 15 0 110-32zM40 74a18 18 0 100 32 15 15 0 110-32z'/%3E%3C/svg%3E")}
+#boot h1{font-size:clamp(40px,13vw,90px);text-shadow:4px 4px #e8338f,8px 8px #3b1c8c}
+#log{min-height:7.5em;background:#0d1147e0;padding:10px 14px;text-align:left;width:min(360px,100%)}
+#bar{width:min(360px,100%);height:24px;border:3px solid #fff3e0;background:#0d1147;padding:2px}
+#bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#e8338f 0 12px,transparent 12px 15px);transition:width .5s}
+#go{font-size:22px;visibility:hidden}
+</style>
+<div id="boot"><h1>MARIO.EXE</h1><div id="log"></div><div id="bar"><i></i></div><button id="go">Click to open ♥</button></div>
+
+<style>
+#desk{position:absolute;inset:0 0 44px;overflow:hidden;background:linear-gradient(#1d2a8c,#6a3fb0 28%,#e8609a 52%,#ffb066 68%,#8fae55 68.5%,#2f5e3c)}
+#deco{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#icons{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding:62px 6px;max-width:420px}
+.icon{font-size:14px;background:none;border:0;color:#fff;text-shadow:1px 2px 0 #14103f;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;line-height:1.15}
+.icon:active{border:0}.icon b{font-size:38px;font-weight:400;filter:drop-shadow(3px 3px 0 #14103f88)}
+.icon:hover b{animation:wig .4s infinite}
+@keyframes wig{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.stk{position:absolute;z-index:1;filter:drop-shadow(4px 5px 0 #14103f66);animation:bob 4s ease-in-out infinite;border:0}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+#bday{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:clamp(20px,6vw,34px);color:#fff3e0;text-shadow:3px 3px #b51f6e}
+#bar2{position:fixed;bottom:0;left:0;right:0;height:44px;background:#d9b7a4;border-top:3px solid #fff6ea;display:flex;gap:6px;align-items:center;padding:0 6px;z-index:500}
+#bar2 button{padding:3px 10px}#now{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+#menu{position:fixed;left:4px;bottom:46px;z-index:501;background:#d9b7a4;border:3px outset #fff6ea;display:none;flex-direction:column}
+#menu button{border:0;background:none;text-align:left;padding:10px 26px 10px 12px}#menu button:hover{background:#1d2bb0;color:#fff}
+</style>
+<main id="desk">
+<svg id="deco" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice"></svg>
+<h2 id="bday">happy birthday, maira ✦</h2>
+<div id="icons"></div>
+<div class="stk" data-six style="right:2%;bottom:3%;width:min(38vw,210px)"><img src="img/s67.png" alt="6 7 sticker" style="width:100%;display:block;pointer-events:none"><b class="n" style="left:66%;top:52%">6</b><b class="n two" style="left:82%;top:35%">7</b></div>
+<img class="stk" src="img/stongue.png" alt="tongue out sticker" data-say="rude. iconic, but rude." style="left:2%;bottom:2%;width:min(34vw,190px);animation-delay:1s">
+</main>
+<div id="bar2"><button id="start"><b>❀ Start</b></button><button id="pp" aria-label="play or pause">▶</button><button id="nx" aria-label="next song">⏭</button><span id="now">♫</span><button id="clock">6:07</button></div>
+<div id="menu"></div>
+
+<style>
+.win{position:fixed;z-index:10;display:none;flex-direction:column;width:min(94vw,520px);max-height:calc(100dvh - 70px);background:#d9b7a4;border:3px solid;border-color:#fff6ea #4a2f45 #4a2f45 #fff6ea;box-shadow:6px 6px 0 #14103f66}
+.win.open{display:flex;animation:pop .18s steps(4)}@keyframes pop{from{transform:scale(.4)}}
+.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#10146e,#3f63d8);color:#fff;padding:4px 4px 4px 8px;touch-action:none;user-select:none}
+.tt button{padding:0 9px;line-height:22px;color:#000}
+.mn{padding:2px 8px;font-size:14px;word-spacing:6px}
+.bd{overflow:auto;margin:3px;padding:12px;background:#fff3e0;border:2px inset #fff}
+.pols{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:6px}
+.pol{width:min(42%,200px);background:#fff;padding:7px 7px 4px;box-shadow:2px 4px 10px #0005;transform:rotate(var(--r));transition:transform .2s;text-align:center;font:700 19px/1.1 Caveat,cursive;border:0}
+.pol:hover{transform:rotate(0) scale(1.06)}.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:5px}
+.pol.wide{width:88%;max-width:420px}.pol.wide img{aspect-ratio:auto}
+.pal{display:flex;flex-wrap:wrap;margin-top:10px}.pal i{width:20px;height:20px;border:1px solid #0006}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.art{width:100%;aspect-ratio:1;object-fit:cover;border:3px ridge #e8609a}
+video{width:100%;background:#000;aspect-ratio:1}
+.lcd{background:#0d1147;color:#7dffb0;padding:8px 10px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.paper{font-family:monospace;background:#efe0b8;padding:14px;border:1px solid #8a7440}
+.stamp{display:inline-block;color:#b3161e;border:3px solid;padding:2px 10px;transform:rotate(-7deg);font-weight:700;margin:6px 0}
+.red{background:#111;color:#111;padding:0 4px;cursor:pointer}.red.on{background:#ffe27a}
+.cert{text-align:center;border:6px double #b51f6e;padding:14px}
+dialog{margin:auto;background:#d9b7a4;border:3px outset #fff6ea;padding:0;width:min(88vw,360px);color:inherit;font:inherit}
+dialog img.big{max-width:100%;max-height:70dvh;display:block;margin:auto}
+dialog .bd{text-align:center}dialog::backdrop{background:#0d114799}
+.fly{position:fixed;z-index:900;pointer-events:none;font-size:34px;font-weight:700;color:#fff;-webkit-text-stroke:1px #14103f;text-shadow:3px 3px #e8338f;animation:fly 1.8s ease-in forwards}
+@keyframes fly{to{transform:translateY(110vh) rotate(540deg)}}
+.six{position:fixed;z-index:900;pointer-events:none;white-space:nowrap;font-size:30px;animation:drop 4s linear forwards}
+.six b,.n{display:inline-block;font-size:40px;color:#fff;-webkit-text-stroke:2px #14103f;paint-order:stroke;text-shadow:3px 3px #e8338f;animation:see .5s ease-in-out infinite alternate}
+.six b:last-child,.n.two{animation-delay:-.5s}.n{position:absolute;pointer-events:none}
+@keyframes see{from{transform:translateY(-9px)}to{transform:translateY(9px)}}@keyframes drop{to{transform:translateY(200vh)}}
+body.shake #desk{animation:sh .25s 8}@keyframes sh{25%{transform:translateY(-14px) rotate(1deg)}75%{transform:translateY(14px) rotate(-1deg)}}
+</style>
+<div id="wins">
+
+<section class="win" id="july" data-t="July_Jhajha.zip" data-i="📁">
+<div class="pols">
+<button class="pol wide" style="--r:-1deg"><img src="img/chuza.jpg" alt="three cousins walking down a lit market street">mera 3 chuza 🐥🐥🐥<br><small>on duty: the only responsible adult</small></button>
+<button class="pol" style="--r:-4deg"><img src="img/maggi.jpg" alt="Maggi and UNO cards">maggi × UNO no mercy</button>
+<button class="pol" style="--r:3deg"><img src="img/selfie.jpg" alt="goofy selfie">peak behaviour</button>
+<button class="pol" style="--r:2deg"><img src="img/cards.jpg" alt="cards by candlelight">magic tricks and horror stories</button>
+<button class="pol" style="--r:-3deg"><img src="img/pizza.jpg" alt="pizza and a tablet">movies and pizzas</button>
+<button class="pol wide" style="--r:1deg"><img src="img/girls.jpg" alt="girls sitting with pizza">the pizza committee is in session</button>
+</div></section>
+
+<section class="win" id="baby" data-t="Baby_Mario" data-i="🍼"><div class="pols"><button class="pol" style="--r:-3deg"><img src="img/baby1.jpg" alt="baby photo 1" loading="lazy">graduate</button><button class="pol" style="--r:2deg"><img src="img/baby2.jpg" alt="baby photo 2" loading="lazy">full glam</button><button class="pol" style="--r:-2deg"><img src="img/baby3.jpg" alt="baby photo 3" loading="lazy">dress-up day</button><button class="pol" style="--r:3deg"><img src="img/baby4.jpg" alt="baby photo 4" loading="lazy">bestie hug</button><button class="pol" style="--r:-1deg"><img src="img/baby5.jpg" alt="baby photo 5" loading="lazy">posing since forever</button><button class="pol" style="--r:2deg"><img src="img/baby6.jpg" alt="baby photo 6" loading="lazy">mehendi duty</button></div></section>
+
+<section class="win" id="paint" data-t="untitled - Paint (by maira)" data-i="🎨">
+<p>Gallery of the resident artist. Tap to admire properly.</p><br>
+<div class="gal"></div><div class="pal"></div></section>
+
+<section class="win" id="media" data-t="Media Player" data-i="📼">
+<video id="vid" src="media/v1.mp4" poster="img/v1.jpg" controls playsinline preload="none"></video>
+<div class="row"><button data-v="1">▶ clip 1</button><button data-v="2">▶ clip 2</button></div></section>
+
+<section class="win" id="cd" data-t="CD Player" data-i="💿">
+<div class="lcd" id="lcd">DISC 1</div><div id="tracks"></div></section>
+
+<section class="win" id="dept" data-t="Department of Mario" data-i="🏛️">
+<div class="cert"><p>GOVERNMENT OF THE DESKTOP</p><h2>Certificate of Being Mario</h2><p>This certifies that <b>MAIRA</b>, a.k.a. <b>MARIO</b>, has successfully turned 14.</p><p class="stamp">APPROVED</p><p>Form 67-B · filed in triplicate · nobody read it</p></div>
+<div class="row"><img class="stk" src="img/sfilter.png" alt="face filter" data-say="Official ID photo. No retakes." style="position:static;width:55%"></div></section>
+
+<section class="win" id="mun" data-t="CLASSIFIED - MUN Archive" data-i="🗂️">
+<div class="paper"><p class="stamp">TOP SECRET</p><p>SUBJECT: Delegate Mario</p><p>KNOWN ACTIVITY: debate, Model UN, writing papers (at least one political).</p><p>THREAT LEVEL: will reply "point of information".</p><p>PRIVATE NOTES: <span class="red">has an argument ready</span></p><p>RECOMMENDATION: <span class="red">do not debate before snacks</span></p><p><small>tap the black bars, if you have clearance</small></p></div>
+<div class="row"><button data-say="Motion passed: it is Maira's birthday. No objections will be heard.">Raise placard</button></div></section>
+
+<section class="win" id="note" data-t="read_me.txt - Notepad" data-i="📝">
+<p>Happy birthday, Mario.</p><p>You don't need a website. Nobody needs this website. I made it anyway, because why not.</p><br><p>Keep drawing, keep arguing, keep being cool. Jhajha needs a sequel.</p><br><p>Stay gay, stay blessed.<br>Love, aapi.</p></section>
+
+<section class="win" id="bin" data-t="Recycle Bin" data-i="🗑️">
+<p>1 item: <b>boring_birthday_card.doc</b></p><div class="row"><button data-say="Good riddance. 0 bytes of boredom remain.">Delete forever</button><button data-say="Error: Mario cannot be deleted. She is a system file.">Delete Mario</button></div></section>
+</div>
+<dialog id="dlg"><div class="tt"><span id="dt">Warning !</span><button onclick="dlg.close()">✕</button></div><div class="bd" id="db"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],dlg=$('#dlg'),db=$('#db');
+function say(h,t='Warning !',b='ok'){$('#dt').textContent=t;db.innerHTML=h+(b?'<div class="row"><button onclick="dlg.close()">'+b+'</button></div>':'');if(!dlg.open)dlg.showModal()}
+/* wallpaper: hanging wisteria, flowers, sparkles */
+let s='',r=n=>Math.random()*n;const P=(x,y,z,c)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${c}"/>`;
+for(let v=0;v<11;v++){let x=v<6?v*20:400-(v-6)*22,n=5+r(14),c=['#ffa9c9','#c9a2ff','#ffc48a'][v%3];for(let i=0;i<n;i++)for(let k=0;k<3;k++)s+=P(x+r(14)-7,i*11+r(8),2+r(3)*(1-i/n),c)}
+for(let i=0;i<110;i++){let x=r(400),y=520+r(180),c=['#ffd23f','#ff6b5e','#fff3e0','#e8338f','#7fb4ff'][i%5];s+=`<path d="M${x} ${y}v14" stroke="#1f4a2c" stroke-width="2"/>`+P(x-3,y,3,c)+P(x+3,y,3,c)+P(x,y-3,3,c)+P(x,y+3,3,c)+P(x,y,2,'#7a3b10')}
+for(let i=0;i<26;i++)s+=`<text x="${r(400)}" y="${40+r(380)}" fill="#fff3e0" opacity=".7" font-size="${8+r(14)}">${'✦☾✧♥'[i%4]}</text>`;
+$('#deco').innerHTML=s;
+/* windows */
+let z=10;
+$$('.win').forEach(w=>{const body=document.createElement('div');body.className='bd';body.append(...w.childNodes);
+w.innerHTML=`<div class="tt"><span>${w.dataset.i} ${w.dataset.t}</span><button aria-label="close">✕</button></div><div class="mn">File Edit View Help</div>`;w.append(body);
+const t=w.firstChild;t.lastChild.onclick=()=>{w.classList.remove('open');w.querySelector('video')?.pause()};
+w.addEventListener('pointerdown',()=>w.style.zIndex=++z);
+t.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const b=w.getBoundingClientRect(),dx=e.clientX-b.left,dy=e.clientY-b.top;t.setPointerCapture(e.pointerId);
+t.onpointermove=m=>{w.style.left=Math.max(-b.width+70,Math.min(innerWidth-70,m.clientX-dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-90,m.clientY-dy))+'px'};t.onpointerup=()=>t.onpointermove=null};});
+function open_(id){const w=document.getElementById(id);w.classList.add('open');w.style.zIndex=++z;const n=$$('.win.open').length;
+w.style.left=Math.max(8,(innerWidth-w.offsetWidth)/2+(n%4-1)*10)+'px';w.style.top=Math.max(6,(innerHeight-44-w.offsetHeight)/2+(n%4-1)*12)+'px'}
+const apps=[['july','📁','July Jhajha'],['baby','🍼','Baby Mario'],['paint','🎨','Her Art'],['media','📼','Videos'],['cd','💿','CD Player'],['dept','🏛️','Dept. of Mario'],['mun','🗂️','Classified'],['note','📝','read_me'],['bin','🗑️','Recycle Bin'],['nope','🔴','DO NOT PRESS']];
+apps.forEach(([id,i,n])=>{const b=document.createElement('button');b.className='icon';b.innerHTML=`<b>${i}</b>${n}`;b.onclick=()=>id==='nope'?six():open_(id);$('#icons').append(b);
+const m=document.createElement('button');m.textContent=i+' '+n;m.onclick=b.onclick;$('#menu').append(m)});
+const off=document.createElement('button');off.textContent='⏻ Shut Down...';off.onclick=()=>say('<p>You cannot shut down a birthday.</p>','Uh Oh! :(','damn');$('#menu').append(off);
+$('#start').onclick=e=>{e.stopPropagation();const m=$('#menu');m.style.display=m.style.display==='flex'?'none':'flex'};
+document.addEventListener('click',()=>$('#menu').style.display='none');
+/* 67 */
+function rain(list,n){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fly';d.textContent=list[i%list.length];d.style.cssText=`left:${r(92)}vw;top:${-60-r(300)}px;animation-delay:${r(.6)}s`;document.body.append(d);setTimeout(()=>d.remove(),2800)}}
+function six(){for(let i=0;i<14;i++){const d=document.createElement('div');d.className='six';d.innerHTML='<b>6</b>🤷‍♀️<b>7</b>';d.style.cssText=`left:${(i%3)*33+r(6)}vw;top:${-70-i*55}px`;document.body.append(d);setTimeout(()=>d.remove(),4200)}document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),2100)}
+let taps=0;document.addEventListener('pointerdown',()=>{if(++taps===67){six();say('<img class="big" src="img/s67.png" alt=""><p>You found tap number 67. Legendary.</p>','SIX SEVEN')}});
+$('#clock').onclick=()=>{six();say('<p>The time is always six seven.</p>','System Clock')};
+/* clicks */
+const arts=$('.gal');for(let i=1;i<=7;i++)arts.insertAdjacentHTML('beforeend',`<img class="art" src="img/art${i}.jpg" alt="artwork ${i} by Maira" loading="lazy">`);
+'000 888 800 f00 ff0 0a0 0aa 00c 808 f0c fa6 3b1c8c e8338f ff8a4c fff3e0'.split(' ').forEach(c=>$('.pal').insertAdjacentHTML('beforeend',`<i style="background:#${c}"></i>`));
+document.addEventListener('click',e=>{const t=e.target,p=t.closest('.pol,.art');
+if(p){const i=p.matches('img')?p:p.querySelector('img');say(`<img class="big" src="${i.getAttribute('src')}" alt="">`,p.matches('.art')?'masterpiece.bmp':'memory.jpg',null)}
+if(t.dataset.say)say('<p>'+t.dataset.say+'</p>');
+if(t.hasAttribute('data-six'))six();
+if(t.classList.contains('red'))t.classList.add('on');
+if(t.dataset.v){const v=$('#vid');v.poster=`img/v${t.dataset.v}.jpg`;v.src=`media/v${t.dataset.v}.mp4`;v.play().catch(()=>{})}});
+/* songs */
+const songs=['ENHYPEN: Bad For You','ENHYPEN: Checkmate','Billie Eilish: my strange addiction','Tame Impala: Loser'],au=new Audio();let cur=0;
+function load(i){cur=(i+songs.length)%songs.length;au.src=`media/s${cur+1}.mp3`;$('#now').textContent=$('#lcd').textContent='♪ '+songs[cur]}
+function play(){au.play().catch(()=>{})}
+au.onended=()=>{load(cur+1);play()};au.onplay=()=>$('#pp').textContent='❚❚';au.onpause=()=>$('#pp').textContent='▶';
+songs.forEach((n,i)=>{const b=document.createElement('button');b.textContent='♫ '+n;b.style.cssText='display:block;width:100%;text-align:left;margin-top:6px';b.onclick=()=>{load(i);play()};$('#tracks').append(b)});
+$('#pp').onclick=()=>au.paused?play():au.pause();$('#nx').onclick=()=>{load(cur+1);play()};load(0);
+/* boot */
+['> waking up windows 14...','> installing birthday.dll','> ERROR: too much cool detected','> ignoring error','> loading chuze 🐥🐥🐥'].forEach((l,i)=>setTimeout(()=>{$('#log').insertAdjacentHTML('beforeend','<div>'+l+'</div>');$('#bar i').style.width=(i+1)*20+'%';if(i===4)$('#go').style.visibility='visible'},500+i*600));
+$('#go').onclick=()=>{play();$('#boot').remove();rain(['♥','✦','☾','❀'],30);setTimeout(()=>say('<p>Your existence has been celebrated.</p>','Warning !','finally'),1600)};
+</script></body></html>
