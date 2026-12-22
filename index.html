@@ -79,9 +79,7 @@ dialog .bd{text-align:center}dialog::backdrop{background:#0d114799}
 .six b,.n{display:inline-block;font-size:40px;color:#fff;-webkit-text-stroke:2px #14103f;paint-order:stroke;text-shadow:3px 3px #e8338f;animation:see .5s ease-in-out infinite alternate}
 .six b:last-child,.n.two{animation-delay:-.5s}.n{position:absolute;pointer-events:none}
 @keyframes see{from{transform:translateY(-9px)}to{transform:translateY(9px)}}@keyframes drop{to{transform:translateY(200vh)}}
-body.shake #desk{animation:tilt .7s ease-in-out 3}@keyframes tilt{25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
-body.shake .icon,body.shake .stk{animation:hand .35s ease-in-out 6 alternate}body.shake .icon:nth-child(even),body.shake .stk:last-of-type{animation-delay:-.35s}
-@keyframes hand{from{translate:0 -18px}to{translate:0 18px}}
+
 </style>
 <div id="wins">
 
@@ -152,7 +150,7 @@ $('#start').onclick=e=>{e.stopPropagation();const m=$('#menu');m.style.display=m
 document.addEventListener('click',()=>$('#menu').style.display='none');
 /* 67 */
 function rain(list,n){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fly';d.textContent=list[i%list.length];d.style.cssText=`left:${r(92)}vw;top:${-60-r(300)}px;animation-delay:${r(.6)}s`;document.body.append(d);setTimeout(()=>d.remove(),2800)}}
-function six(){for(let i=0;i<14;i++){const d=document.createElement('div');d.className='six';d.innerHTML='<b>6</b>🤷‍♀️<b>7</b>';d.style.cssText=`left:${(i%3)*33+r(6)}vw;top:${-70-i*55}px`;document.body.append(d);setTimeout(()=>d.remove(),4200)}document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),2100)}
+function six(){for(let i=0;i<14;i++){const d=document.createElement('div');d.className='six';d.innerHTML='<b>6</b>🤷‍♀️<b>7</b>';d.style.cssText=`left:${(i%3)*33+r(6)}vw;top:${-70-i*55}px`;document.body.append(d);setTimeout(()=>d.remove(),4200)}}
 let taps=0;document.addEventListener('pointerdown',()=>{if(++taps===67){six();say('<img class="big" src="img/s67.png" alt=""><p>You found tap number 67. Legendary.</p>','SIX SEVEN')}});
 $('#clock').onclick=()=>{six();say('<p>The time is always six seven.</p>','System Clock')};
 /* clicks */
