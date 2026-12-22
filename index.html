@@ -3,6 +3,8 @@
 <title>MARIO.EXE</title>
 <meta name="claude:search" content="A birthday website styled as an old Windows desktop, with draggable windows, a boot screen, a photo scrapbook, an art gallery, a media player and hidden surprises.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website"><meta property="og:url" content="https://marioexe.vercel.app/"><meta property="og:title" content="MARIO.EXE 🎂"><meta property="og:description" content="1 new birthday file for you ♥"><meta property="og:image" content="https://marioexe.vercel.app/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🎂%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Caveat:wght@700&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -170,6 +172,6 @@ au.onended=()=>{load(cur+1);play()};au.onplay=()=>$('#pp').textContent='❚❚';
 songs.forEach((n,i)=>{const b=document.createElement('button');b.textContent='♫ '+n;b.style.cssText='display:block;width:100%;text-align:left;margin-top:6px';b.onclick=()=>{load(i);play()};$('#tracks').append(b)});
 $('#pp').onclick=()=>au.paused?play():au.pause();$('#nx').onclick=()=>{load(cur+1);play()};load(0);
 /* boot */
-['> waking up windows 14...','> installing birthday.dll','> ERROR: too much cool detected','> ignoring error','> loading chuze 🐥🐥🐥'].forEach((l,i)=>setTimeout(()=>{$('#log').insertAdjacentHTML('beforeend','<div>'+l+'</div>');$('#bar i').style.width=(i+1)*20+'%';if(i===4)$('#go').style.visibility='visible'},500+i*600));
+['> waking up windows 14...','> installing birthday.dll','> ERROR: too much cool detected','> ignoring error','> loading chuze 🐥🐥🐥'].forEach((l,i)=>setTimeout(()=>{$('#log').insertAdjacentHTML('beforeend','<div>'+l+'</div>');$('#bar i').style.width=(i+1)*20+'%';if(i===4)$('#go').style.visibility='visible'},800+i*1600));
 $('#go').onclick=()=>{play();$('#boot').remove();rain(['♥','✦','☾','❀'],30);setTimeout(()=>say('<p>Your existence has been celebrated.</p>','Warning !','finally'),1600)};
 </script></body></html>
